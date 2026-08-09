@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CyberAware AI</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #07111f;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app {
+    height: 100vh;
+    display: flex;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 270px;
+    background: #081625;
+    border-right: 1px solid #1e3a56;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.logo span {
+    color: #36d399;
+}
+
+.new-chat {
+    border: none;
+    background: #1683ff;
+    color: white;
+    padding: 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.new-chat:hover {
+    background: #086dd8;
+}
+
+.history-title {
+    color: #8293a8;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.history {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 11px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    color: #d5deea;
+    font-size: 14px;
+}
+
+.history-item:hover {
+    background: #132b43;
+}
+
+.history-item.active {
+    background: #153d61;
+}
+
+.delete {
+    color: #ff5d5d;
+}
+
+/* ================= MAIN ================= */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.header {
+    height: 65px;
+    border-bottom: 1px solid #1e3a56;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 22px;
+    background: #091827;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu {
+    display: none;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.header h2 {
+    font-size: 18px;
+}
+
+.online {
+    color: #37df91;
+    font-size: 13px;
+}
+
+/* ================= CHAT ================= */
+
+.chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 20px;
+}
+
+.welcome {
+    max-width: 800px;
+    margin: 55px auto 25px;
+    text-align: center;
+}
+
+.shield {
+    width: 65px;
+    height: 65px;
+    margin: auto auto 18px;
+    border-radius: 50%;
+    background: #09aee8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    box-shadow: 0 0 25px rgba(0, 180, 255, 0.3);
+}
+
+.welcome h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #91a5bb;
+    line-height: 1.6;
+}
+
+/* ================= SUGGESTIONS ================= */
+
+.suggestions {
+    max-width: 800px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.suggestion {
+    border: 1px solid #24567e;
+    background: #0b2239;
+    border-radius: 9px;
+    padding: 14px;
+    color: #d8e7f5;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.suggestion:hover {
+    background: #103452;
+    border-color: #1683ff;
+}
+
+/* ================= MESSAGES ================= */
+
+.message-row {
+    max-width: 900px;
+    margin: 0 auto 18px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.message-row.user {
+    justify-content: flex-end;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #16a34a;
+}
+
+.user-avatar {
+    background: #2563eb;
+}
+
+.message {
+    max-width: 75%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.bot-message {
+    background: #10253b;
+    border: 1px solid #24445f;
+}
+
+.user-message {
+    background: #1769d1;
+}
+
+/* ================= INPUT ================= */
+
+.input-area {
+    border-top: 1px solid #1e3a56;
+    background: #091827;
+    padding: 12px 18px 17px;
+}
+
+.input-container {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0b2035;
+    border: 1px solid #315575;
+    border-radius: 13px;
+    padding: 7px;
+}
+
+.input-container textarea {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    resize: none;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.input-container textarea::placeholder {
+    color: #71869c;
+}
+
+.icon-btn {
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 9px;
+    background: #14324e;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.icon-btn:hover {
+    background: #1d4c72;
+}
+
+.send-btn {
+    background: #1683ff;
+}
+
+.send-btn:hover {
+    background: #086dd8;
+}
+
+.voice-btn.listening {
+    background: #dc2626;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+.bottom-options {
+    max-width: 900px;
+    margin: 8px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.options {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.options select {
+    background: #0b2035;
+    border: 1px solid #294762;
+    color: white;
+    padding: 7px;
+    border-radius: 7px;
+    outline: none;
+}
+
+.note {
+    color: #657b91;
+    font-size: 11px;
+}
+
+/* ================= TYPING ================= */
+
+.typing {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: #8aa4bc;
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes blink {
+    0%, 80%, 100% {
+        opacity: 0.3;
+    }
+
+    40% {
+        opacity: 1;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width: 750px) {
+
+    .sidebar {
+        position: fixed;
+        z-index: 100;
+        left: -280px;
+        top: 0;
+        bottom: 0;
+        transition: 0.25s;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .header {
+        padding: 0 13px;
+    }
+
+    .header h2 {
+        font-size: 15px;
+    }
+
+    .chat {
+        padding: 20px 10px;
+    }
+
+    .welcome {
+        margin-top: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .message {
+        max-width: 84%;
+    }
+
+    .bottom-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .note {
+        display: none;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        🛡️ Cyber<span>Aware</span> AI
+    </div>
+
+    <button class="new-chat" onclick="newChat()">
+        ＋ New Chat
+    </button>
+
+    <div class="history-title">
+        CHAT HISTORY
+    </div>
+
+    <div class="history" id="history"></div>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+<header class="header">
+
+    <div class="header-left">
+
+        <button class="menu" onclick="toggleSidebar()">
+            ☰
+        </button>
+
+        <h2>
+            Cybersecurity Awareness Assistant
+        </h2>
+
+    </div>
+
+    <div class="online">
+        ● Online
+    </div>
+
+</header>
+
+
+<!-- ================= CHAT ================= -->
+
+<section class="chat" id="chat"></section>
+
+
+<!-- ================= INPUT ================= -->
+
+<div class="input-area">
+
+    <div class="input-container">
+
+        <textarea
+            id="userInput"
+            placeholder="Ask CyberAware AI anything..."
+            onkeydown="handleEnter(event)"
+        ></textarea>
+
+        <button
+            class="icon-btn voice-btn"
+            id="voiceBtn"
+            onclick="startVoiceInput()"
+            title="Voice input">
+            🎤
+        </button>
+
+        <button
+            class="icon-btn send-btn"
+            onclick="sendMessage()"
+            title="Send">
+            ➤
+        </button>
+
+    </div>
+
+
+    <div class="bottom-options">
+
+        <div class="options">
+
+            <select id="language" onchange="changeLanguage()">
+
+                <option value="en-US">
+                    English
+                </option>
+
+                <option value="ta-IN">
+                    தமிழ் - Tamil
+                </option>
+
+                <option value="hi-IN">
+                    हिन्दी - Hindi
+                </option>
+
+                <option value="te-IN">
+                    తెలుగు - Telugu
+                </option>
+
+                <option value="ml-IN">
+                    മലയാളം - Malayalam
+                </option>
+
+                <option value="kn-IN">
+                    ಕನ್ನಡ - Kannada
+                </option>
+
+                <option value="bn-IN">
+                    বাংলা - Bengali
+                </option>
+
+                <option value="mr-IN">
+                    मराठी - Marathi
+                </option>
+
+                <option value="gu-IN">
+                    ગુજરાતી - Gujarati
+                </option>
+
+                <option value="es-ES">
+                    Español
+                </option>
+
+                <option value="fr-FR">
+                    Français
+                </option>
+
+                <option value="de-DE">
+                    Deutsch
+                </option>
+
+            </select>
+
+
+            <select id="voiceGender">
+
+                <option value="female">
+                    ♀ Female Voice
+                </option>
+
+                <option value="male">
+                    ♂ Male Voice
+                </option>
+
+                <option value="any">
+                    🔊 Any Voice
+                </option>
+
+            </select>
+
+
+            <button
+                class="icon-btn"
+                onclick="speakLastAnswer()"
+                title="Speak answer">
+                🔊
+            </button>
+
+            <button
+                class="icon-btn"
+                onclick="stopSpeaking()"
+                title="Stop voice">
+                🔇
+            </button>
+
+        </div>
+
+        <div class="note">
+            CyberAware AI • Cybersecurity Awareness
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CHAT STORAGE
+========================================================= */
+
+let chats =
+    JSON.parse(
+        localStorage.getItem("CyberAwareChats") || "[]"
+    );
+
+let currentChat = null;
+
+let lastBotAnswer = "";
+
+
+/* =========================================================
+   CYBERSECURITY KNOWLEDGE
+========================================================= */
+
+const topics = [
+
+{
+    words: ["phishing", "phishing email", "fake email"],
+    answer:
+`📧 PHISHING
+
+Phishing is a cyberattack where someone pretends to be a trusted person or organization.
+
+Warning signs:
+• Unexpected emails or messages
+• Urgent or threatening language
+• Suspicious links
+• Unknown attachments
+• Requests for passwords or OTPs
+• Strange website addresses
+
+Safety:
+• Don't click suspicious links.
+• Verify the sender independently.
+• Never share passwords or OTPs.
+• Report suspicious messages.`
+},
+
+{
+    words: ["password", "strong password", "password safety"],
+    answer:
+`🔐 PASSWORD SECURITY
+
+Use a long, unique password or passphrase for each important account.
+
+Good practices:
+• Don't reuse passwords.
+• Avoid birthdays and simple patterns.
+• Use a password manager if appropriate.
+• Enable multi-factor authentication.
+• Never share your password.`
+},
+
+{
+    words: ["malware", "virus", "computer virus"],
+    answer:
+`🦠 MALWARE
+
+Malware means malicious software designed to harm, disrupt or gain unauthorized access to systems.
+
+Common types:
+• Virus
+• Worm
+• Trojan
+• Spyware
+• Ransomware
+
+Protection:
+• Keep software updated.
+• Download from trusted sources.
+• Avoid suspicious attachments.
+• Use security software.`
+},
+
+{
+    words: ["ransomware"],
+    answer:
+`🔒 RANSOMWARE
+
+Ransomware is malicious software that can prevent access to files or systems and may demand payment.
+
+Protection:
+• Keep reliable backups.
+• Install security updates.
+• Avoid suspicious attachments.
+• Use MFA.
+• Download software from trusted sources.`
+},
+
+{
+    words: ["otp", "one time password", "verification code"],
+    answer:
+`🔑 OTP SAFETY
+
+An OTP is a temporary verification code.
+
+Never give an OTP to another person.
+
+If someone unexpectedly asks for your OTP, treat the request as suspicious.
+
+Remember:
+Your OTP is private.`
+},
+
+{
+    words: ["mfa", "2fa", "two factor", "multi factor"],
+    answer:
+`🔐 MULTI-FACTOR AUTHENTICATION
+
+MFA adds another verification step to an account.
+
+Examples:
+• Authentication apps
+• Security keys
+• Biometrics
+• One-time codes
+
+MFA provides additional protection if your password is compromised.`
+},
+
+{
+    words: ["social engineering", "human hacking"],
+    answer:
+`🎭 SOCIAL ENGINEERING
+
+Social engineering tricks people into revealing information or performing an action.
+
+Examples:
+• Fake support calls
+• Phishing
+• Impersonation
+• Urgent requests
+• Fake prizes
+
+Best defense:
+Slow down and independently verify unexpected requests.`
+},
+
+{
+    words: ["public wifi", "public wi-fi", "free wifi"],
+    answer:
+`📶 PUBLIC WI-FI SAFETY
+
+Public Wi-Fi can create security risks.
+
+Tips:
+• Prefer trusted networks.
+• Avoid sensitive activities on unknown networks.
+• Keep your device updated.
+• Turn off automatic connection to unknown networks.
+• Check that websites use HTTPS.`
+},
+
+{
+    words: ["privacy", "online privacy", "data privacy"],
+    answer:
+`🔒 ONLINE PRIVACY
+
+Protect your personal information.
+
+Good habits:
+• Review app permissions.
+• Check privacy settings.
+• Avoid oversharing.
+• Be careful with unknown websites.
+• Use strong authentication.`
+},
+
+{
+    words: ["scam", "online scam", "internet scam", "fraud"],
+    answer:
+`⚠️ ONLINE SCAMS
+
+Common scam warning signs:
+• "Act immediately"
+• Unexpected prizes
+• Requests for money
+• Requests for OTPs
+• Suspicious payment links
+• Too-good-to-be-true offers
+
+Always verify independently before responding.`
+},
+
+{
+    words: ["identity theft"],
+    answer:
+`🪪 IDENTITY THEFT
+
+Identity theft occurs when someone uses another person's personal information without permission.
+
+Protect yourself:
+• Don't overshare personal information.
+• Use MFA.
+• Secure your accounts.
+• Monitor important account activity.
+• Be careful with suspicious forms and links.`
+},
+
+{
+    words: ["spyware"],
+    answer:
+`👁️ SPYWARE
+
+Spyware is software designed to secretly collect information.
+
+Reduce risk:
+• Install apps from trusted sources.
+• Review permissions.
+• Keep your device updated.
+• Use reputable security software.`
+},
+
+{
+    words: ["trojan", "trojan horse"],
+    answer:
+`🐴 TROJAN
+
+A Trojan disguises itself as legitimate software.
+
+Avoid:
+• Unknown applications
+• Cracked software
+• Suspicious attachments
+• Untrusted installers
+
+Only install software from trusted sources.`
+},
+
+{
+    words: ["firewall"],
+    answer:
+`🔥 FIREWALL
+
+A firewall helps control network traffic according to security rules.
+
+It can help prevent unauthorized network connections.
+
+Keep your device firewall enabled unless a trusted administrator needs to change it.`
+},
+
+{
+    words: ["antivirus", "anti virus"],
+    answer:
+`🛡️ ANTIVIRUS
+
+Security software can help detect and block malicious software.
+
+Remember:
+• Keep it updated.
+• Don't ignore security warnings.
+• Download software from trusted sources.
+• Keep your operating system updated.`
+},
+
+{
+    words: ["vpn"],
+    answer:
+`🌐 VPN
+
+A VPN can encrypt network traffic between your device and the VPN service.
+
+However, a VPN does not automatically protect you from phishing, malware or every online threat.
+
+Use a reputable VPN service and continue following normal security practices.`
+},
+
+{
+    words: ["backup", "backups"],
+    answer:
+`💾 BACKUPS
+
+Backups help you recover important files after device failure, loss or malware incidents.
+
+Good practice:
+• Back up important files.
+• Keep backups separate from your main device.
+• Check periodically that backups can be restored.`
+},
+
+{
+    words: ["software update", "software updates", "patch", "updates"],
+    answer:
+`🔄 SOFTWARE UPDATES
+
+Updates often contain important security fixes.
+
+Keep these updated:
+• Operating system
+• Browser
+• Apps
+• Security software
+
+Enable automatic updates where appropriate.`
+},
+
+{
+    words: ["browser", "safe browsing", "browser security"],
+    answer:
+`🌐 SAFE BROWSING
+
+For safer browsing:
+• Keep your browser updated.
+• Check website addresses carefully.
+• Avoid suspicious downloads.
+• Don't trust unexpected pop-ups.
+• Don't enter sensitive information on suspicious websites.`
+},
+
+{
+    words: ["social media", "instagram security", "facebook security"],
+    answer:
+`📱 SOCIAL MEDIA SECURITY
+
+Protect your social media account:
+
+• Use a unique password.
+• Enable MFA.
+• Review privacy settings.
+• Avoid sharing sensitive information.
+• Be careful with unknown accounts and links.
+• Review active login sessions.`
+},
+
+{
+    words: ["phone security", "mobile security", "smartphone security"],
+    answer:
+`📱 MOBILE SECURITY
+
+Protect your smartphone:
+
+• Use a screen lock.
+• Install security updates.
+• Download apps from trusted stores.
+• Review permissions.
+• Avoid suspicious links.
+• Enable device-finding features.`
+},
+
+{
+    words: ["email security", "email safety"],
+    answer:
+`📨 EMAIL SECURITY
+
+Safe email habits:
+
+• Verify unexpected emails.
+• Avoid suspicious attachments.
+• Check links before opening.
+• Never share passwords or OTPs.
+• Enable MFA.
+• Report suspicious messages.`
+},
+
+{
+    words: ["password manager"],
+    answer:
+`🔑 PASSWORD MANAGER
+
+A password manager can help create and store unique passwords.
+
+Benefits:
+• Reduces password reuse.
+• Helps create stronger passwords.
+• Makes account management easier.
+
+Protect the password manager with strong authentication and MFA when available.`
+},
+
+{
+    words: ["data breach", "breach"],
+    answer:
+`🚨 DATA BREACH
+
+A data breach occurs when information is accessed or exposed without authorization.
+
+If your account is affected:
+• Change the password.
+• Don't reuse the password elsewhere.
+• Enable MFA.
+• Watch for follow-up phishing attempts.`
+},
+
+{
+    words: ["cyberbullying", "online bullying"],
+    answer:
+`💬 CYBERBULLYING
+
+If cyberbullying occurs:
+
+• Don't escalate the situation.
+• Save relevant evidence.
+• Block or restrict the account.
+• Report the behavior.
+• Tell a trusted adult, teacher or responsible person if you feel unsafe.`
+},
+
+{
+    words: ["fake website", "fake site"],
+    answer:
+`🌐 FAKE WEBSITE
+
+Warning signs:
+
+• Strange domain name
+• Spelling mistakes
+• Suspicious payment requests
+• Unexpected pop-ups
+• Requests for unnecessary personal information
+
+Check the website address carefully before entering information.`
+},
+
+{
+    words: ["qr code", "qr scam", "quishing"],
+    answer:
+`📷 QR CODE SAFETY
+
+A malicious QR code can send you to a fake website.
+
+Before scanning:
+• Check where the QR code came from.
+• Check the destination.
+• Verify the website address.
+• Don't enter sensitive information on suspicious pages.`
+},
+
+{
+    words: ["usb security", "unknown usb", "flash drive"],
+    answer:
+`💽 USB SECURITY
+
+Unknown USB devices can contain malicious software.
+
+Avoid connecting unknown USB devices to your computer.
+
+Use trusted devices and keep your operating system and security software updated.`
+},
+
+{
+    words: ["cloud security", "cloud storage"],
+    answer:
+`☁️ CLOUD SECURITY
+
+For safer cloud storage:
+
+• Enable MFA.
+• Use a strong unique password.
+• Review sharing permissions.
+• Remove unnecessary access.
+• Be careful with public links.`
+},
+
+{
+    words: ["online shopping", "shopping online", "ecommerce"],
+    answer:
+`🛒 ONLINE SHOPPING SAFETY
+
+• Use reputable websites.
+• Check the domain.
+• Be suspicious of unrealistic offers.
+• Use trusted payment methods.
+• Don't save payment information on unknown websites.`
+},
+
+{
+    words: ["online banking", "banking security", "bank account"],
+    answer:
+`🏦 ONLINE BANKING SECURITY
+
+• Use the official banking app or website.
+• Never share OTPs or PINs.
+• Avoid banking on unknown devices.
+• Enable transaction notifications.
+• Contact your bank through official channels if something seems wrong.`
+},
+
+{
+    words: ["brute force", "password attack"],
+    answer:
+`🔨 BRUTE-FORCE ATTACK
+
+A brute-force attack repeatedly attempts possible passwords.
+
+Protection:
+• Use long unique passwords.
+• Enable MFA.
+• Use account lockout/rate limiting where available.
+• Avoid predictable passwords.`
+},
+
+{
+    words: ["dos", "ddos", "denial of service"],
+    answer:
+`🌐 DoS / DDoS
+
+A denial-of-service attack attempts to make a service unavailable by overwhelming or disrupting it.
+
+Organizations use filtering, rate limiting, redundancy and monitoring to reduce impact.`
+},
+
+{
+    words: ["encryption", "encrypted"],
+    answer:
+`🔐 ENCRYPTION
+
+Encryption transforms readable information into a protected form.
+
+It can help protect information:
+• During transmission
+• While stored
+
+The level of protection depends on how encryption is implemented.`
+},
+
+{
+    words: ["https", "secure website"],
+    answer:
+`🔒 HTTPS
+
+HTTPS helps protect communication between your browser and a website.
+
+Important:
+HTTPS alone does NOT prove that a website is legitimate.
+
+Always check the domain name carefully.`
+},
+
+{
+    words: ["cybersecurity", "cyber security", "information security"],
+    answer:
+`🛡️ CYBERSECURITY
+
+Cybersecurity is the practice of protecting devices, networks, applications and information.
+
+Important habits:
+
+• Strong passwords
+• MFA
+• Software updates
+• Backups
+• Safe browsing
+• Phishing awareness
+• Privacy protection`
+},
+
+{
+    words: ["safe download", "download security", "software download"],
+    answer:
+`⬇️ SAFE DOWNLOADS
+
+Download software from trusted official sources.
+
+Avoid:
+• Cracked software
+• Unknown attachments
+• Suspicious pop-ups
+• Unverified installers
+
+Check the publisher before installing software.`
+},
+
+{
+    words: ["account hacked", "my account hacked", "hacked account"],
+    answer:
+`🚨 ACCOUNT MAY BE COMPROMISED
+
+If you think your account was compromised:
+
+1. Change the password using the official website/app.
+2. Enable MFA.
+3. Sign out of unknown sessions.
+4. Check recovery information.
+5. Review recent account activity.
+6. Contact official support if needed.`
+},
+
+{
+    words: ["fake call", "scam call", "phone scam"],
+    answer:
+`📞 PHONE SCAMS
+
+Scammers may pretend to be banks, companies or technical support.
+
+Never provide passwords, OTPs or sensitive information during unexpected calls.
+
+End the call and contact the organization using an official number.`
+},
+
+{
+    words: ["deepfake", "fake video", "fake voice"],
+    answer:
+`🤖 DEEPFAKES
+
+Deepfakes can manipulate audio, images or video using AI techniques.
+
+Don't trust important information simply because a video or voice sounds convincing.
+
+Verify important claims using independent trusted sources.`
+},
+
+{
+    words: ["insider threat"],
+    answer:
+`🏢 INSIDER THREAT
+
+An insider threat involves misuse of legitimate access by someone inside an organization or someone whose account has been compromised.
+
+Organizations reduce risk through:
+• Least privilege
+• Access controls
+• Monitoring
+• Security awareness`
+},
+
+{
+    words: ["cyber crime", "cybercrime"],
+    answer:
+`⚖️ CYBERCRIME
+
+Cybercrime refers to illegal activity involving computers, networks or digital systems.
+
+Examples include:
+• Online fraud
+• Account theft
+• Malware distribution
+• Unauthorized access
+• Identity theft
+
+Use strong security practices and report suspicious activity through appropriate official channels.`
+},
+
+{
+    words: ["cookie", "cookies"],
+    answer:
+`🍪 COOKIES
+
+Cookies are small pieces of data websites can store in your browser.
+
+They can be used for:
+• Login sessions
+• Preferences
+• Analytics
+
+Review browser privacy settings and only allow permissions you are comfortable with.`
+},
+
+{
+    words: ["permissions", "app permissions"],
+    answer:
+`📱 APP PERMISSIONS
+
+Apps may request access to information or device features.
+
+Review whether permissions are actually necessary.
+
+Be cautious when an app requests access unrelated to its purpose.`
+},
+
+{
+    words: ["location privacy", "location tracking"],
+    answer:
+`📍 LOCATION PRIVACY
+
+Location information can reveal sensitive details about your activities.
+
+Review location permissions and disable access for apps that don't need it.`
+},
+
+{
+    words: ["public computer", "shared computer"],
+    answer:
+`💻 PUBLIC COMPUTER SAFETY
+
+When using a shared computer:
+
+• Avoid sensitive transactions.
+• Don't save passwords.
+• Sign out of accounts.
+• Don't download private files.
+• Avoid entering highly sensitive information when possible.`
+},
+
+{
+    words: ["cyber safety", "online safety", "stay safe online"],
+    answer:
+`🛡️ ONLINE SAFETY
+
+Remember the basic rules:
+
+1. Use strong unique passwords.
+2. Enable MFA.
+3. Keep software updated.
+4. Don't click suspicious links.
+5. Don't share OTPs.
+6. Keep backups.
+7. Check privacy settings.
+8. Verify unexpected requests.`
+}
+
+];
+
+
+/* =========================================================
+   CREATE CHAT
+========================================================= */
+
+function createChat() {
+
+    const chat = {
+        id: Date.now(),
+        title: "New Chat",
+        messages: []
+    };
+
+    chats.unshift(chat);
+
+    currentChat = chat;
+
+    saveChats();
+
+    renderHistory();
+
+    renderChat();
+
+}
+
+
+/* =========================================================
+   NEW CHAT
+========================================================= */
+
+function newChat() {
+
+    createChat();
+
+    document
+        .getElementById("userInput")
+        .focus();
+
+    closeSidebar();
+
+}
+
+
+/* =========================================================
+   SAVE
+========================================================= */
+
+function saveChats() {
+
+    localStorage.setItem(
+        "CyberAwareChats",
+        JSON.stringify(chats)
+    );
+
+}
+
+
+/* =========================================================
+   LOAD
+========================================================= */
+
+function loadChat(id) {
+
+    const found =
+        chats.find(chat => chat.id === id);
+
+    if (!found) return;
+
+    currentChat = found;
+
+    renderHistory();
+
+    renderChat();
+
+    closeSidebar();
+
+}
+
+
+/* =========================================================
+   DELETE
+========================================================= */
+
+function deleteChat(id, event) {
+
+    event.stopPropagation();
+
+    chats =
+        chats.filter(chat => chat.id !== id);
+
+    if (chats.length === 0) {
+
+        createChat();
+
+        return;
+    }
+
+    if (!currentChat ||
+        currentChat.id === id) {
+
+        currentChat = chats[0];
+
+    }
+
+    saveChats();
+
+    renderHistory();
+
+    renderChat();
+
+}
+
+
+/* =========================================================
+   HISTORY
+========================================================= */
+
+function renderHistory() {
+
+    const history =
+        document.getElementById("history");
+
+    history.innerHTML = "";
+
+    chats.forEach(chat => {
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "history-item " +
+            (
+                currentChat &&
+                currentChat.id === chat.id
+                    ? "active"
+                    : ""
+            );
+
+        item.onclick = () =>
+            loadChat(chat.id);
+
+
+        const title =
+            document.createElement("span");
+
+        title.textContent =
+            chat.title;
+
+
+        const del =
+            document.createElement("span");
+
+        del.className = "delete";
+
+        del.textContent = "×";
+
+        del.onclick = (e) =>
+            deleteChat(chat.id, e);
+
+
+        item.appendChild(title);
+        item.appendChild(del);
+
+        history.appendChild(item);
+
+    });
+
+}
+
+
+/* =========================================================
+   RENDER CHAT
+========================================================= */
+
+function renderChat() {
+
+    const chatBox =
+        document.getElementById("chat");
+
+    chatBox.innerHTML = "";
+
+    if (!currentChat) return;
+
+
+    if (currentChat.messages.length === 0) {
+
+        chatBox.innerHTML = `
+
+            <div class="welcome">
+
+                <div class="shield">
+                    🛡️
+                </div>
+
+                <h1>
+                    Welcome to CyberAware AI
+                </h1>
+
+                <p>
+                    Your cybersecurity awareness assistant.
+                    Ask questions about phishing, passwords,
+                    malware, scams, privacy, online safety
+                    and more.
+                </p>
+
+            </div>
+
+            <div class="suggestions">
+
+                <div class="suggestion"
+                    onclick="askQuestion('How can I identify a phishing email?')">
+                    📧 How can I identify a phishing email?
+                </div>
+
+                <div class="suggestion"
+                    onclick="askQuestion('How can I create a strong password?')">
+                    🔑 How can I create a strong password?
+                </div>
+
+                <div class="suggestion"
+                    onclick="askQuestion('What is malware?')">
+                    🦠 What is malware?
+                </div>
+
+                <div class="suggestion"
+                    onclick="askQuestion('How can I stay safe on public Wi-Fi?')">
+                    📶 How can I stay safe on public Wi-Fi?
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    currentChat.messages.forEach(msg => {
+
+        addMessageToScreen(
+            msg.text,
+            msg.sender
+        );
+
+    });
+
+    scrollChat();
+
+}
+
+
+/* =========================================================
+   ADD MESSAGE
+========================================================= */
+
+function addMessageToScreen(text, sender) {
+
+    const chatBox =
+        document.getElementById("chat");
+
+    const row =
+        document.createElement("div");
+
+    row.className =
+        "message-row " +
+        (
+            sender === "user"
+                ? "user"
+                : ""
+        );
+
+
+    const avatar =
+        document.createElement("div");
+
+    avatar.className =
+        sender === "user"
+            ? "avatar user-avatar"
+            : "avatar";
+
+    avatar.textContent =
+        sender === "user"
+            ? "👤"
+            : "🛡️";
+
+
+    const message =
+        document.createElement("div");
+
+    message.className =
+        sender === "user"
+            ? "message user-message"
+            : "message bot-message";
+
+    message.textContent = text;
+
+
+    if (sender === "user") {
+
+        row.appendChild(message);
+        row.appendChild(avatar);
+
+    } else {
+
+        row.appendChild(avatar);
+        row.appendChild(message);
+
+    }
+
+
+    chatBox.appendChild(row);
+
+}
+
+
+/* =========================================================
+   SEND MESSAGE
+========================================================= */
+
+function sendMessage() {
+
+    const input =
+        document.getElementById("userInput");
+
+    const text =
+        input.value.trim();
+
+
+    /* VERY IMPORTANT */
+
+    if (text === "") {
+
+        input.focus();
+
+        return;
+
+    }
+
+
+    if (!currentChat) {
+
+        createChat();
+
+    }
+
+
+    currentChat.messages.push({
+
+        sender: "user",
+
+        text: text
+
+    });
+
+
+    if (currentChat.title === "New Chat") {
+
+        currentChat.title =
+            text.length > 30
+                ? text.substring(0, 30) + "..."
+                : text;
+
+    }
+
+
+    input.value = "";
+
+    saveChats();
+
+    renderHistory();
+
+    renderChat();
+
+
+    /* Show AI typing */
+
+    showTyping();
+
+
+    setTimeout(() => {
+
+        removeTyping();
+
+
+        const answer =
+            getAIResponse(text);
+
+
+        lastBotAnswer = answer;
+
+
+        currentChat.messages.push({
+
+            sender: "bot",
+
+            text: answer
+
+        });
+
+
+        saveChats();
+
+        renderChat();
+
+        renderHistory();
+
+
+        /* Automatically speak */
+
+        speakText(answer);
+
+    }, 500);
+
+}
+
+
+/* =========================================================
+   AI RESPONSE
+========================================================= */
+
+function getAIResponse(question) {
+
+    const q =
+        question
+            .toLowerCase()
+            .replace(/[^\w\s-]/g, " ");
+
+
+    /* GREETING */
+
+    if (
+        q.includes("hello") ||
+        q.includes("hi") ||
+        q.includes("hey")
+    ) {
+
+        return `Hello! 👋
+
+I'm CyberAware AI.
+
+I can help you learn about:
+
+• Phishing
+• Password security
+• Malware
+• Ransomware
+• Online scams
+• Privacy
+• MFA
+• OTP safety
+• Social engineering
+• Public Wi-Fi
+• Mobile security
+• Social media security
+• Online banking
+• Cybercrime
+• And many more cybersecurity topics.
+
+Ask me a cybersecurity question!`;
+
+    }
+
+
+    /* THANKS */
+
+    if (
+        q.includes("thank you") ||
+        q.includes("thanks")
+    ) {
+
+        return `You're welcome! 🛡️
+
+Stay alert, verify unexpected requests and protect your accounts with strong authentication.`;
+
+    }
+
+
+    /* HELP */
+
+    if (
+        q === "help" ||
+        q.includes("what can you do") ||
+        q.includes("topics")
+    ) {
+
+        return `I can answer cybersecurity awareness questions about:
+
+🔐 Passwords
+📧 Phishing
+🦠 Malware
+🔒 Ransomware
+🎭 Social engineering
+🔑 MFA and OTP
+📱 Mobile security
+🌐 Safe browsing
+📶 Public Wi-Fi
+🏦 Online banking
+🛒 Online shopping
+☁️ Cloud security
+📱 Social media
+📷 QR scams
+🤖 Deepfakes
+💾 Backups
+🔥 Firewalls
+🛡️ Antivirus
+🔒 Encryption
+🚨 Data breaches
+and many more.`;
+
+    }
+
+
+    /* SEARCH TOPICS */
+
+    let bestTopic = null;
+
+    let bestScore = 0;
+
+
+    topics.forEach(topic => {
+
+        let score = 0;
+
+
+        topic.words.forEach(word => {
+
+            if (q.includes(word)) {
+
+                score += word.length + 5;
+
+            }
+
+        });
+
+
+        if (score > bestScore) {
+
+            bestScore = score;
+
+            bestTopic = topic;
+
+        }
+
+    });
+
+
+    if (bestTopic) {
+
+        return translateAnswer(
+            bestTopic.answer
+        );
+
+    }
+
+
+    /* FALLBACK */
+
+    return `🤖 CyberAware AI
+
+I couldn't find a specific cybersecurity topic matching your question.
+
+Try asking:
+
+• What is phishing?
+• How can I protect my password?
+• What is malware?
+• What is ransomware?
+• What is MFA?
+• How can I identify a scam?
+• How can I protect my phone?
+• What is social engineering?
+• How can I stay safe online?
+
+You can also select a language below and use 🎤 to ask your question by voice.`;
+
+}
+
+
+/* =========================================================
+   TAMIL BASIC TRANSLATION
+========================================================= */
+
+function translateAnswer(answer) {
+
+    const language =
+        document.getElementById("language").value;
+
+
+    if (language === "en-US") {
+
+        return answer;
+
+    }
+
+
+    /*
+       These provide a simple multilingual
+       demonstration without an API.
+    */
+
+    if (language === "ta-IN") {
+
+        return tamilAnswer(answer);
+
+    }
+
+
+    if (language === "hi-IN") {
+
+        return hindiAnswer(answer);
+
+    }
+
+
+    return answer;
+
+}
+
+
+/* =========================================================
+   TAMIL
+========================================================= */
+
+function tamilAnswer(answer) {
+
+    if (answer.includes("PHISHING")) {
+
+        return `📧 PHISHING
+
+Phishing என்பது நம்பகமான நபர் அல்லது நிறுவனமாக நடித்து தகவல்களை பெற முயற்சிக்கும் இணைய மோசடி.
+
+கவனிக்க வேண்டியவை:
+• எதிர்பாராத email அல்லது message
+• அவசரமாக செயல்படச் சொல்லுதல்
+• சந்தேகமான links
+• தெரியாத attachments
+• Password அல்லது OTP கேட்பது
+
+பாதுகாப்பு:
+• சந்தேகமான links-ஐ click செய்ய வேண்டாம்.
+• அனுப்பியவரை தனியாக verify செய்யவும்.
+• OTP மற்றும் password-ஐ பகிர வேண்டாம்.`;
+
+    }
+
+
+    if (answer.includes("PASSWORD")) {
+
+        return `🔐 PASSWORD பாதுகாப்பு
+
+ஒவ்வொரு account-க்கும் தனித்தனி நீண்ட password பயன்படுத்தவும்.
+
+நல்ல பழக்கங்கள்:
+• Password-ஐ மீண்டும் பயன்படுத்த வேண்டாம்.
+• பிறந்த தேதி போன்ற தகவல்களை தவிர்க்கவும்.
+• MFA பயன்படுத்தவும்.
+• Password-ஐ யாரிடமும் பகிர வேண்டாம்.`;
+
+    }
+
+
+    if (answer.includes("MALWARE")) {
+
+        return `🦠 MALWARE
+
+Malware என்பது கணினி அல்லது சாதனத்திற்கு தீங்கு விளைவிக்கக்கூடிய malicious software.
+
+உதாரணங்கள்:
+• Virus
+• Worm
+• Trojan
+• Spyware
+• Ransomware
+
+பாதுகாப்பு:
+• Software update செய்யவும்.
+• நம்பகமான இடங்களில் மட்டும் download செய்யவும்.
+• சந்தேகமான files-ஐ திறக்க வேண்டாம்.`;
+
+    }
+
+
+    return `🛡️ CyberAware AI
+
+உங்கள் கேள்விக்கான cybersecurity தகவல்:
+
+${answer}
+
+மேலும் குறிப்பிட்ட கேள்வியை தமிழில் கேட்கலாம்.`;
+
+}
+
+
+/* =========================================================
+   HINDI
+========================================================= */
+
+function hindiAnswer(answer) {
+
+    if (answer.includes("PHISHING")) {
+
+        return `📧 PHISHING
+
+Phishing एक साइबर धोखाधड़ी है जिसमें कोई व्यक्ति भरोसेमंद व्यक्ति या संस्था बनकर आपकी जानकारी प्राप्त करने की कोशिश करता है।
+
+सावधान रहें:
+• अचानक आने वाले ईमेल
+• तुरंत कार्रवाई करने का दबाव
+• संदिग्ध लिंक
+• अज्ञात attachments
+• Password या OTP मांगना
+
+सुरक्षा:
+• संदिग्ध लिंक पर क्लिक न करें।
+• भेजने वाले की स्वतंत्र रूप से पुष्टि करें।
+• Password और OTP साझा न करें।`;
+
+    }
+
+
+    return `🛡️ CyberAware AI
+
+आपके प्रश्न से संबंधित साइबर सुरक्षा जानकारी:
+
+${answer}
+
+आप अपना अगला प्रश्न हिंदी में पूछ सकते हैं।`;
+
+}
+
+
+/* =========================================================
+   ASK QUESTION
+========================================================= */
+
+function askQuestion(question) {
+
+    document.getElementById("userInput").value =
+        question;
+
+    sendMessage();
+
+}
+
+
+/* =========================================================
+   ENTER KEY
+========================================================= */
+
+function handleEnter(event) {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey
+    ) {
+
+        event.preventDefault();
+
+        sendMessage();
+
+    }
+
+}
+
+
+/* =========================================================
+   TYPING
+========================================================= */
+
+function showTyping() {
+
+    const chatBox =
+        document.getElementById("chat");
+
+
+    const row =
+        document.createElement("div");
+
+    row.className =
+        "message-row";
+
+    row.id = "typingRow";
+
+
+    row.innerHTML = `
+
+        <div class="avatar">
+            🛡️
+        </div>
+
+        <div class="message bot-message">
+
+            <div class="typing">
+
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    chatBox.appendChild(row);
+
+    scrollChat();
+
+}
+
+
+function removeTyping() {
+
+    const typing =
+        document.getElementById("typingRow");
+
+    if (typing) {
+
+        typing.remove();
+
+    }
+
+}
+
+
+/* =========================================================
+   SCROLL
+========================================================= */
+
+function scrollChat() {
+
+    const chat =
+        document.getElementById("chat");
+
+    setTimeout(() => {
+
+        chat.scrollTop =
+            chat.scrollHeight;
+
+    }, 50);
+
+}
+
+
+/* =========================================================
+   VOICE INPUT
+========================================================= */
+
+let recognition = null;
+
+let listening = false;
+
+
+function startVoiceInput() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+
+    if (!SpeechRecognition) {
+
+        alert(
+            "Voice input is not supported in this browser. Please use Google Chrome."
+        );
+
+        return;
+
+    }
+
+
+    if (listening) {
+
+        recognition.stop();
+
+        return;
+
+    }
+
+
+    recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang =
+        document.getElementById("language").value;
+
+
+    recognition.interimResults = false;
+
+    recognition.continuous = false;
+
+
+    recognition.onstart = function() {
+
+        listening = true;
+
+        document
+            .getElementById("voiceBtn")
+            .classList.add("listening");
+
+    };
+
+
+    recognition.onresult =
+        function(event) {
+
+            const text =
+                event.results[0][0].transcript;
+
+
+            document
+                .getElementById("userInput")
+                .value = text;
+
+
+            /* Automatically send */
+
+            sendMessage();
+
+        };
+
+
+    recognition.onerror =
+        function(event) {
+
+            console.log(
+                "Voice error:",
+                event.error
+            );
+
+        };
+
+
+    recognition.onend = function() {
+
+        listening = false;
+
+        document
+            .getElementById("voiceBtn")
+            .classList.remove("listening");
+
+    };
+
+
+    recognition.start();
+
+}
+
+
+/* =========================================================
+   TEXT TO SPEECH
+========================================================= */
+
+let availableVoices = [];
+
+
+function loadVoices() {
+
+    availableVoices =
+        window.speechSynthesis.getVoices();
+
+}
+
+
+window.speechSynthesis.onvoiceschanged =
+    loadVoices;
+
+
+loadVoices();
+
+
+/* =========================================================
+   FIND VOICE
+========================================================= */
+
+function findVoice(language, gender) {
+
+    const langPrefix =
+        language.split("-")[0]
+            .toLowerCase();
+
+
+    let matching =
+        availableVoices.filter(
+            voice =>
+                voice.lang
+                    .toLowerCase()
+                    .startsWith(langPrefix)
+        );
+
+
+    if (matching.length === 0) {
+
+        matching = availableVoices;
+
+    }
+
+
+    if (gender === "any") {
+
+        return matching[0];
+
+    }
+
+
+    /*
+       Browser voice APIs normally do not expose
+       a reliable male/female field.
+
+       Therefore we use common voice-name clues.
+       Exact availability depends on the OS/browser.
+    */
+
+    const femaleWords = [
+        "female",
+        "woman",
+        "zira",
+        "samantha",
+        "susan",
+        "karen",
+        "hazel",
+        "google us english"
+    ];
+
+
+    const maleWords = [
+        "male",
+        "man",
+        "david",
+        "mark",
+        "alex",
+        "daniel",
+        "george"
+    ];
+
+
+    const keywords =
+        gender === "female"
+            ? femaleWords
+            : maleWords;
+
+
+    const selected =
+        matching.find(voice => {
+
+            const name =
+                voice.name.toLowerCase();
+
+            return keywords.some(
+                word =>
+                    name.includes(word)
+            );
+
+        });
+
+
+    return selected || matching[0];
+
+}
+
+
+/* =========================================================
+   SPEAK TEXT
+========================================================= */
+
+function speakText(text) {
+
+    if (
+        !("speechSynthesis" in window)
+    ) {
+
+        return;
+
+    }
+
+
+    window.speechSynthesis.cancel();
+
+
+    const language =
+        document.getElementById("language").value;
+
+
+    const gender =
+        document.getElementById("voiceGender").value;
+
+
+    const voice =
+        findVoice(
+            language,
+            gender
+        );
+
+
+    const speech =
+        new SpeechSynthesisUtterance(text);
+
+
+    speech.lang = language;
+
+    speech.rate = 0.92;
+
+    speech.pitch =
+        gender === "female"
+            ? 1.05
+            : 0.9;
+
+
+    if (voice) {
+
+        speech.voice = voice;
+
+    }
+
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+
+/* =========================================================
+   SPEAK LAST ANSWER
+========================================================= */
+
+function speakLastAnswer() {
+
+    if (!lastBotAnswer) {
+
+        if (
+            currentChat &&
+            currentChat.messages.length > 0
+        ) {
+
+            const messages =
+                currentChat.messages;
+
+            const last =
+                [...messages]
+                    .reverse()
+                    .find(
+                        m => m.sender === "bot"
+                    );
+
+            if (last) {
+
+                lastBotAnswer =
+                    last.text;
+
+            }
+
+        }
+
+    }
+
+
+    if (lastBotAnswer) {
+
+        speakText(lastBotAnswer);
+
+    }
+
+}
+
+
+/* =========================================================
+   STOP SPEAKING
+========================================================= */
+
+function stopSpeaking() {
+
+    if (
+        "speechSynthesis" in window
+    ) {
+
+        speechSynthesis.cancel();
+
+    }
+
+}
+
+
+/* =========================================================
+   CHANGE LANGUAGE
+========================================================= */
+
+function changeLanguage() {
+
+    const language =
+        document.getElementById("language").value;
+
+
+    if (recognition) {
+
+        recognition.lang = language;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE SIDEBAR
+========================================================= */
+
+function toggleSidebar() {
+
+    document
+        .getElementById("sidebar")
+        .classList.toggle("open");
+
+}
+
+
+function closeSidebar() {
+
+    document
+        .getElementById("sidebar")
+        .classList.remove("open");
+
+}
+
+
+/* =========================================================
+   START APPLICATION
+========================================================= */
+
+window.addEventListener(
+    "load",
+    function() {
+
+        loadVoices();
+
+        if (chats.length === 0) {
+
+            createChat();
+
+        } else {
+
+            currentChat = chats[0];
+
+            renderHistory();
+
+            renderChat();
+
+        }
+
+
+        document
+            .getElementById("userInput")
+            .focus();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
